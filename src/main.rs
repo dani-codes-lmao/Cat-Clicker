@@ -2,6 +2,7 @@
 
 mod backgroundmusic;
 mod game;
+mod settings;
 mod shop;
 mod shopbutton;
 mod sound;
@@ -15,7 +16,7 @@ use sound::SoundPlayer;
 struct CatApp {
     game: CatGame,
     sound: SoundPlayer,
-    _music: BackgroundMusic,
+    music: BackgroundMusic,
 }
 
 impl Default for CatApp {
@@ -23,7 +24,7 @@ impl Default for CatApp {
         Self {
             game: CatGame::new(),
             sound: SoundPlayer::new(),
-            _music: BackgroundMusic::new(),
+            music: BackgroundMusic::new(),
         }
     }
 }
@@ -34,7 +35,7 @@ impl eframe::App for CatApp {
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         }
 
-        ui::draw_game(ctx, &mut self.game, &self.sound);
+        ui::draw_game(ctx, &mut self.game, &self.sound, &self.music);
     }
 }
 
