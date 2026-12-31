@@ -29,6 +29,8 @@ pub struct CatGame {
     pub clicks: u64,
     pub current_skin: CatSkin,
     pub shop_open: bool,
+    pub unlock_popup: Option<&'static str>,
+    pub unlock_timer: f32,
 }
 
 impl CatGame {
@@ -38,12 +40,30 @@ impl CatGame {
             clicks: 0,
             current_skin: CatSkin::Default,
             shop_open: false,
+            unlock_popup: None,
+            unlock_timer: 0.0,
         }
     }
 
     pub fn pet_cat(&mut self) {
         self.points += 1;
         self.clicks += 1;
+
+        for &skin in CatSkin::all() {
+            if skin.required_clicks() > 0 && self.clicks == skin.required_clicks() {
+                self.unlock_popup = Some(skin.name());
+                self.unlock_timer = 3.0;
+            }
+        }
+    }
+
+    pub fn tick(&mut self, dt: f32) {
+        if self.unlock_timer > 0.0 {
+            self.unlock_timer = (self.unlock_timer - dt).max(0.0);
+            if self.unlock_timer == 0.0 {
+                self.unlock_popup = None;
+            }
+        }
     }
 
     pub fn is_unlocked(&self, skin: CatSkin) -> bool {
