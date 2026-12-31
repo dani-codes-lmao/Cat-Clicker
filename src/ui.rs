@@ -1,7 +1,7 @@
 use crate::backgroundmusic::BackgroundMusic;
 use crate::game::CatGame;
 use crate::sound::SoundPlayer;
-use crate::{nowplaying, settings, shop, shopbutton, upgrades};
+use crate::{arrow, nowplaying, settings, shop, shopbutton, upgrades};
 use eframe::egui;
 
 pub fn draw_game(
@@ -59,6 +59,7 @@ pub fn draw_game(
     nowplaying::draw_now_playing(ctx, music);
     settings::draw_settings(ctx, game, music);
     upgrades::draw_upgrades(ctx, game);
+    arrow::draw_arrow(ctx, game);
     shop::draw_shop(ctx, game);
 
     egui::CentralPanel::default().show(ctx, |ui| {
