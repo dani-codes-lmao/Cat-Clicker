@@ -1,7 +1,7 @@
 use crate::backgroundmusic::BackgroundMusic;
 use crate::game::CatGame;
 use crate::sound::SoundPlayer;
-use crate::{arrow, nowplaying, settings, shop, shopbutton, upgrades};
+use crate::{arrow, nowplaying, resize, settings, shop, shopbutton, upgrades};
 use eframe::egui;
 
 pub fn draw_game(
@@ -90,7 +90,7 @@ pub fn draw_game(
                 let draw_rect =
                     egui::Rect::from_center_size(slot_rect.center(), slot_rect.size() * scale);
 
-                game.current_skin.image().paint_at(ui, draw_rect);
+                resize::paint_cat(ui, game.current_skin, draw_rect);
 
                 if response.clicked() {
                     game.pet_cat();
