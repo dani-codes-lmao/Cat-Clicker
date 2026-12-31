@@ -1,5 +1,5 @@
 use crate::backgroundmusic::BackgroundMusic;
-use crate::game::CatGame;
+use crate::game::{CatGame, CatSkin};
 use crate::sound::SoundPlayer;
 use crate::{nowplaying, settings, shop, shopbutton};
 use eframe::egui;
@@ -13,7 +13,11 @@ pub fn draw_game(
     let dt = ctx.input(|i| i.unstable_dt).min(0.1);
     game.tick(dt);
 
-    if game.unlock_timer > 0.0 || game.bounce > 0.0 || game.crit_timer > 0.0 {
+    if game.unlock_timer > 0.0
+        || game.bounce > 0.0
+        || game.effect_timer > 0.0
+        || game.current_skin == CatSkin::BlueCat
+    {
         ctx.request_repaint();
     }
 
@@ -91,26 +95,30 @@ pub fn draw_game(
                     sound.play_meow(game.sfx_volume);
                 }
 
-                if game.crit_timer > 0.0 {
-                    let progress = 1.0 - game.crit_timer;
-                    let float_pos = slot_rect.center_top() + egui::vec2(0.0, -10.0 - progress * 45.0);
-                    let alpha = (game.crit_timer.min(1.0) * 255.0) as u8;
-                    let font = egui::FontId::proportional(28.0);
+                if let Some(text) = &game.effect_text {
+                    if game.effect_timer > 0.0 {
+                        let progress = 1.0 - game.effect_timer;
+                        let float_pos =
+                            slot_rect.center_top() + egui::vec2(0.0, -10.0 - progress * 45.0);
+                        let alpha = (game.effect_timer.min(1.0) * 255.0) as u8;
+                        let [r, g, b] = game.effect_color;
+                        let font = egui::FontId::proportional(28.0);
 
-                    ui.painter().text(
-                        float_pos + egui::vec2(2.0, 2.0),
-                        egui::Align2::CENTER_CENTER,
-                        "CRITICAL! +10",
-                        font.clone(),
-                        egui::Color32::from_rgba_unmultiplied(0, 0, 0, alpha),
-                    );
-                    ui.painter().text(
-                        float_pos,
-                        egui::Align2::CENTER_CENTER,
-                        "CRITICAL! +10",
-                        font,
-                        egui::Color32::from_rgba_unmultiplied(255, 210, 45, alpha),
-                    );
+                        ui.painter().text(
+                            float_pos + egui::vec2(2.0, 2.0),
+                            egui::Align2::CENTER_CENTER,
+                            text,
+                            font.clone(),
+                            egui::Color32::from_rgba_unmultiplied(0, 0, 0, alpha),
+                        );
+                        ui.painter().text(
+                            float_pos,
+                            egui::Align2::CENTER_CENTER,
+                            text,
+                            font,
+                            egui::Color32::from_rgba_unmultiplied(r, g, b, alpha),
+                        );
+                    }
                 }
 
                 ui.add_space(20.0);
