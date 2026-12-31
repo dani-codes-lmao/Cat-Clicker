@@ -1,6 +1,8 @@
 #![windows_subsystem = "windows"]
 
 mod game;
+mod shop;
+mod shopbutton;
 mod ui;
 
 use eframe::egui;
