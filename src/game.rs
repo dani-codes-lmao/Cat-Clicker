@@ -39,6 +39,8 @@ pub struct CatGame {
     pub unlock_timer: f32,
     pub bounce: f32,
     pub dirty: bool,
+    pub dev_key_input: String,
+    pub dev_unlocked: bool,
 }
 
 impl CatGame {
@@ -56,6 +58,8 @@ impl CatGame {
             unlock_timer: 0.0,
             bounce: 0.0,
             dirty: false,
+            dev_key_input: String::new(),
+            dev_unlocked: false,
         };
 
         if !game.is_unlocked(game.current_skin) {
