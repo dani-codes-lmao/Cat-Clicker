@@ -5,6 +5,11 @@ pub fn skin_image<'a>(skin: CatSkin) -> egui::Image<'a> {
     match skin {
         CatSkin::Default => egui::Image::new(egui::include_image!("../assets/cat.png")),
         CatSkin::BlackCat => egui::Image::new(egui::include_image!("../assets/blackcat.png")),
+        CatSkin::WhiteCat => egui::Image::new(egui::include_image!("../assets/whitecat.png")),
+        CatSkin::RedCat => egui::Image::new(egui::include_image!("../assets/redcat.png")),
+        CatSkin::GreenCat => egui::Image::new(egui::include_image!("../assets/greencat.png")),
+        CatSkin::BlueCat => egui::Image::new(egui::include_image!("../assets/bluecat.png")),
+        CatSkin::PurpleCat => egui::Image::new(egui::include_image!("../assets/purplecat.png")),
     }
 }
 
@@ -24,7 +29,7 @@ pub fn draw_shop(ctx: &egui::Context, game: &mut CatGame) {
                 .rounding(egui::Rounding::same(14.0))
                 .inner_margin(egui::Margin::same(18.0))
                 .show(ui, |ui| {
-                    ui.set_min_width(320.0);
+                    ui.set_min_width(360.0);
                     ui.horizontal(|ui| {
                         ui.heading("Cat Skins");
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -36,48 +41,56 @@ pub fn draw_shop(ctx: &egui::Context, game: &mut CatGame) {
                     ui.label("Unlock skins by clicking the cat!");
                     ui.add_space(12.0);
 
-                    for &skin in CatSkin::all() {
-                        let unlocked = game.is_unlocked(skin);
-                        let equipped = game.current_skin == skin;
+                    egui::ScrollArea::vertical()
+                        .max_height(420.0)
+                        .show(ui, |ui| {
+                            for &skin in CatSkin::all() {
+                                let unlocked = game.is_unlocked(skin);
+                                let equipped = game.current_skin == skin;
 
-                        ui.horizontal(|ui| {
-                            let img = skin_image(skin).max_size(egui::vec2(56.0, 56.0));
-                            ui.add(img);
+                                ui.horizontal(|ui| {
+                                    let img = skin_image(skin).max_size(egui::vec2(56.0, 56.0));
+                                    ui.add(img);
 
-                            ui.vertical(|ui| {
-                                ui.strong(skin.name());
-                                ui.label(
-                                    egui::RichText::new(skin.ability())
-                                        .size(12.0)
-                                        .color(egui::Color32::from_rgb(76, 194, 255)),
-                                );
-                                if unlocked {
-                                    ui.label("Unlocked!");
-                                } else {
-                                    ui.label(format!(
-                                        "Unlock at {} clicks ({}/{})",
-                                        skin.required_clicks(),
-                                        game.clicks,
-                                        skin.required_clicks()
-                                    ));
-                                }
-                            });
+                                    ui.vertical(|ui| {
+                                        ui.strong(skin.name());
+                                        ui.label(
+                                            egui::RichText::new(skin.ability())
+                                                .size(12.0)
+                                                .color(egui::Color32::from_rgb(76, 194, 255)),
+                                        );
+                                        if unlocked {
+                                            ui.label("Unlocked!");
+                                        } else {
+                                            ui.label(format!(
+                                                "Unlock at {} clicks ({}/{})",
+                                                skin.required_clicks(),
+                                                game.clicks,
+                                                skin.required_clicks()
+                                            ));
+                                        }
+                                    });
 
-                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                if equipped {
-                                    ui.add_enabled(false, egui::Button::new("Equipped"));
-                                } else if unlocked {
-                                    if ui.button("Equip").clicked() {
-                                        game.equip_skin(skin);
-                                    }
-                                } else {
-                                    ui.add_enabled(false, egui::Button::new("Locked"));
-                                }
-                            });
+                                    ui.with_layout(
+                                        egui::Layout::right_to_left(egui::Align::Center),
+
+                                        |ui| {
+                                            if equipped {
+                                                ui.add_enabled(false, egui::Button::new("Equipped"));
+                                            } else if unlocked {
+                                                if ui.button("Equip").clicked() {
+                                                    game.equip_skin(skin);
+                                                }
+                                            } else {
+                                                ui.add_enabled(false, egui::Button::new("Locked"));
+                                            }
+                                        },
+                                    );
+                                });
+
+                                ui.add_space(10.0);
+                            }
                         });
-
-                        ui.add_space(10.0);
-                    }
                 });
         });
 }
