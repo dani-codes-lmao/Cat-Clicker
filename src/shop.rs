@@ -24,7 +24,7 @@ pub fn draw_shop(ctx: &egui::Context, game: &mut CatGame) {
                 .rounding(egui::Rounding::same(14.0))
                 .inner_margin(egui::Margin::same(18.0))
                 .show(ui, |ui| {
-                    ui.set_min_width(280.0);
+                    ui.set_min_width(320.0);
                     ui.horizontal(|ui| {
                         ui.heading("Cat Skins");
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -46,6 +46,11 @@ pub fn draw_shop(ctx: &egui::Context, game: &mut CatGame) {
 
                             ui.vertical(|ui| {
                                 ui.strong(skin.name());
+                                ui.label(
+                                    egui::RichText::new(skin.ability())
+                                        .size(12.0)
+                                        .color(egui::Color32::from_rgb(76, 194, 255)),
+                                );
                                 if unlocked {
                                     ui.label("Unlocked!");
                                 } else {
