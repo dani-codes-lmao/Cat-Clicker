@@ -1,3 +1,5 @@
+#![windows_subsystem = "windows"]
+
 mod game;
 mod ui;
 
@@ -18,13 +20,19 @@ impl Default for CatApp {
 
 impl eframe::App for CatApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
+
         ui::draw_game(ctx, &mut self.game);
     }
 }
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([360.0, 380.0]),
+        viewport: egui::ViewportBuilder::default()
+            .with_maximized(true)
+            .with_decorations(false),
         ..Default::default()
     };
 
