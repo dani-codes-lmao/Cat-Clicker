@@ -11,7 +11,7 @@ impl CatGame {
             CatSkin::Default => {
                 if crit_bonus > 0 && roll < crit_bonus {
                     let gain = (1 + bonus) * 5;
-                    self.trigger_effect(format!("CRIT! +{}", gain), [255, 210, 45], 1.4);
+                    self.trigger_effect(format!("CRIT! +{}", gain), [255_u8, 210_u8, 45_u8], 1.4);
                     self.add_progress(gain, gain);
                 } else {
                     self.bounce = 1.0;
@@ -21,7 +21,11 @@ impl CatGame {
             CatSkin::BlackCat => {
                 if roll < (5 + crit_bonus) {
                     let gain = (1 + bonus) * 10;
-                    self.trigger_effect(format!("CRITICAL! +{}", gain), [255, 210, 45], 1.45);
+                    self.trigger_effect(
+                        format!("CRITICAL! +{}", gain),
+                        [255_u8, 210_u8, 45_u8],
+                        1.45,
+                    );
                     self.add_progress(gain, gain);
                 } else {
                     self.bounce = 1.0;
@@ -44,7 +48,7 @@ impl CatGame {
                 let gain = self.combo_count + bonus;
                 if self.combo_count > 1 {
                     let text = format!("RAGE x{}! +{}", self.combo_count, gain);
-                    self.trigger_effect(text, [255, 95, 95], 1.2);
+                    self.trigger_effect(text, [255_u8, 95_u8, 95_u8], 1.2);
                 } else {
                     self.bounce = 1.0;
                 }
@@ -53,7 +57,7 @@ impl CatGame {
             CatSkin::GreenCat => {
                 if roll < (15 + crit_bonus) {
                     let gain = 7 + bonus;
-                    self.trigger_effect(format!("LUCKY! +{}", gain), [95, 235, 130], 1.35);
+                    self.trigger_effect(format!("LUCKY! +{}", gain), [95_u8, 235_u8, 130_u8], 1.35);
                     self.add_progress(gain, gain);
                 } else {
                     self.bounce = 1.0;
@@ -67,7 +71,11 @@ impl CatGame {
             CatSkin::PurpleCat => {
                 if roll < (1 + crit_bonus) {
                     let gain = 100 + bonus;
-                    self.trigger_effect(format!("JACKPOT! +{}", gain), [205, 125, 255], 1.65);
+                    self.trigger_effect(
+                        format!("JACKPOT! +{}", gain),
+                        [205_u8, 125_u8, 255_u8],
+                        1.65,
+                    );
                     self.add_progress(gain, gain);
                 } else {
                     let gain = 3 + bonus;
@@ -78,7 +86,11 @@ impl CatGame {
             CatSkin::RichCat => {
                 if roll < (10 + crit_bonus) {
                     let gain = 50 + bonus;
-                    self.trigger_effect(format!("GOLD RUSH! +{}", gain), [255, 225, 85], 1.55);
+                    self.trigger_effect(
+                        format!("GOLD RUSH! +{}", gain),
+                        [255_u8, 225_u8, 85_u8],
+                        1.55,
+                    );
                     self.add_progress(gain, gain);
                 } else {
                     let gain = 5 + bonus;
@@ -108,7 +120,7 @@ impl CatGame {
                 if total_points > 0 {
                     self.trigger_effect(
                         format!("AUTO +{}", total_points),
-,
+                        [95_u8, 195_u8, 255_u8],
                         0.85,
                     );
                     self.add_progress(total_points, auto_clicks);
