@@ -1,7 +1,6 @@
-use eframe::egui;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum CatSkin {
     Default,
     BlackCat,
@@ -96,22 +95,22 @@ impl CatSkin {
         }
     }
 
-    pub fn image<'a>(&self) -> egui::Image<'a> {
+    pub fn bytes(&self) -> &'static [u8] {
         match self {
-            CatSkin::Default => egui::Image::new(egui::include_image!("../assets/cat.png")),
-            CatSkin::BlackCat => egui::Image::new(egui::include_image!("../assets/blackcat.png")),
-            CatSkin::WhiteCat => egui::Image::new(egui::include_image!("../assets/whitecat.png")),
-            CatSkin::RedCat => egui::Image::new(egui::include_image!("../assets/redcat.png")),
-            CatSkin::GreenCat => egui::Image::new(egui::include_image!("../assets/greencat.png")),
-            CatSkin::BlueCat => egui::Image::new(egui::include_image!("../assets/bluecat.png")),
-            CatSkin::PurpleCat => egui::Image::new(egui::include_image!("../assets/purplecat.png")),
-            CatSkin::RichCat => egui::Image::new(egui::include_image!("../assets/richcat.png")),
-            CatSkin::PartyCat => egui::Image::new(egui::include_image!("../assets/partycat.png")),
-            CatSkin::Cat2027 => egui::Image::new(egui::include_image!("../assets/2027cat.png")),
-            CatSkin::KingCat => egui::Image::new(egui::include_image!("../assets/kingcat.png")),
-            CatSkin::CyberCat => egui::Image::new(egui::include_image!("../assets/cybercat.png")),
-            CatSkin::WizardCat => egui::Image::new(egui::include_image!("../assets/wizardcat.png")),
-            CatSkin::CapybaraCat => egui::Image::new(egui::include_image!("../assets/capybaracat.png")),
+            CatSkin::Default => include_bytes!("../assets/cat.png"),
+            CatSkin::BlackCat => include_bytes!("../assets/blackcat.png"),
+            CatSkin::WhiteCat => include_bytes!("../assets/whitecat.png"),
+            CatSkin::RedCat => include_bytes!("../assets/redcat.png"),
+            CatSkin::GreenCat => include_bytes!("../assets/greencat.png"),
+            CatSkin::BlueCat => include_bytes!("../assets/bluecat.png"),
+            CatSkin::PurpleCat => include_bytes!("../assets/purplecat.png"),
+            CatSkin::RichCat => include_bytes!("../assets/richcat.png"),
+            CatSkin::PartyCat => include_bytes!("../assets/partycat.png"),
+            CatSkin::Cat2027 => include_bytes!("../assets/2027cat.png"),
+            CatSkin::KingCat => include_bytes!("../assets/kingcat.png"),
+            CatSkin::CyberCat => include_bytes!("../assets/cybercat.png"),
+            CatSkin::WizardCat => include_bytes!("../assets/wizardcat.png"),
+            CatSkin::CapybaraCat => include_bytes!("../assets/capybaracat.png"),
         }
     }
 }
