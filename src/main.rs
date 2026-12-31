@@ -3,19 +3,23 @@
 mod game;
 mod shop;
 mod shopbutton;
+mod sound;
 mod ui;
 
 use eframe::egui;
 use game::CatGame;
+use sound::SoundPlayer;
 
 struct CatApp {
     game: CatGame,
+    sound: SoundPlayer,
 }
 
 impl Default for CatApp {
     fn default() -> Self {
         Self {
             game: CatGame::new(),
+            sound: SoundPlayer::new(),
         }
     }
 }
@@ -26,7 +30,7 @@ impl eframe::App for CatApp {
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         }
 
-        ui::draw_game(ctx, &mut self.game);
+        ui::draw_game(ctx, &mut self.game, &self.sound);
     }
 }
 
