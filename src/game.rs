@@ -120,6 +120,7 @@ impl CatGame {
     pub fn has_passive_income(&self) -> bool {
         self.current_skin == CatSkin::BlueCat
             || self.current_skin == CatSkin::KingCat
+            || self.current_skin == CatSkin::CapybaraCat
             || self.auto_petter_lvl > 0
             || self.golden_treats_lvl > 0
     }
