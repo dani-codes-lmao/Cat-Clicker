@@ -1,4 +1,5 @@
-use crate::game::{CatGame, CatSkin};
+use crate::cats::CatSkin;
+use crate::game::CatGame;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;
