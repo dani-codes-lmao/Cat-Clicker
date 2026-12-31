@@ -1,17 +1,6 @@
-use crate::game::{CatGame, CatSkin};
+use crate::cats::CatSkin;
+use crate::game::CatGame;
 use eframe::egui;
-
-pub fn skin_image<'a>(skin: CatSkin) -> egui::Image<'a> {
-    match skin {
-        CatSkin::Default => egui::Image::new(egui::include_image!("../assets/cat.png")),
-        CatSkin::BlackCat => egui::Image::new(egui::include_image!("../assets/blackcat.png")),
-        CatSkin::WhiteCat => egui::Image::new(egui::include_image!("../assets/whitecat.png")),
-        CatSkin::RedCat => egui::Image::new(egui::include_image!("../assets/redcat.png")),
-        CatSkin::GreenCat => egui::Image::new(egui::include_image!("../assets/greencat.png")),
-        CatSkin::BlueCat => egui::Image::new(egui::include_image!("../assets/bluecat.png")),
-        CatSkin::PurpleCat => egui::Image::new(egui::include_image!("../assets/purplecat.png")),
-    }
-}
 
 pub fn draw_shop(ctx: &egui::Context, game: &mut CatGame) {
     let open_t = ctx.animate_bool(egui::Id::new("shop_panel_anim"), game.shop_open);
@@ -49,7 +38,7 @@ pub fn draw_shop(ctx: &egui::Context, game: &mut CatGame) {
                                 let equipped = game.current_skin == skin;
 
                                 ui.horizontal(|ui| {
-                                    let img = skin_image(skin).max_size(egui::vec2(56.0, 56.0));
+                                    let img = skin.image().max_size(egui::vec2(56.0, 56.0));
                                     ui.add(img);
 
                                     ui.vertical(|ui| {
