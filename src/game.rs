@@ -1,5 +1,6 @@
 use crate::save::SaveData;
 use serde::{Deserialize, Serialize};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 #[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CatSkin {
@@ -16,6 +17,13 @@ impl CatSkin {
         match self {
             CatSkin::Default => "Classic Cat",
             CatSkin::BlackCat => "Black Cat",
+        }
+    }
+
+    pub fn ability(&self) -> &'static str {
+        match self {
+            CatSkin::Default => "Standard petting (+1)",
+            CatSkin::BlackCat => "5% chance for x10 Critical Click",
         }
     }
 
@@ -38,6 +46,8 @@ pub struct CatGame {
     pub unlock_popup: Option<&'static str>,
     pub unlock_timer: f32,
     pub bounce: f32,
+    pub crit_timer: f32,
+    pub rng_state: u64,
     pub dirty: bool,
     pub dev_key_input: String,
     pub dev_unlocked: bool,
@@ -46,6 +56,11 @@ pub struct CatGame {
 impl CatGame {
     pub fn new() -> Self {
         let data = SaveData::load();
+        let seed = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_nanos() as u64)
+            .unwrap_or(0x9e3779b97f4a7c15);
+
         let mut game = Self {
             points: data.points,
             clicks: data.clicks,
@@ -57,6 +72,8 @@ impl CatGame {
             unlock_popup: None,
             unlock_timer: 0.0,
             bounce: 0.0,
+            crit_timer: 0.0,
+            rng_state: seed ^ 0x5bf03635,
             dirty: false,
             dev_key_input: String::new(),
             dev_unlocked: false,
@@ -69,14 +86,31 @@ impl CatGame {
         game
     }
 
+    fn next_rand_percent(&mut self) -> u64 {
+        self.rng_state = self
+            .rng_state
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        (self.rng_state >> 32) % 100
+    }
+
     pub fn pet_cat(&mut self) {
-        self.points += 1;
-        self.clicks += 1;
-        self.bounce = 1.0;
+        let is_crit =
+            self.current_skin == CatSkin::BlackCat && self.next_rand_percent() < 5;
+        let gain = if is_crit { 10 } else { 1 };
+
+        let prev_clicks = self.clicks;
+        self.points += gain;
+        self.clicks += gain;
+        self.bounce = if is_crit { 1.45 } else { 1.0 };
+        if is_crit {
+            self.crit_timer = 1.0;
+        }
         self.dirty = true;
 
         for &skin in CatSkin::all() {
-            if skin.required_clicks() > 0 && self.clicks == skin.required_clicks() {
+            let req = skin.required_clicks();
+            if req > 0 && prev_clicks < req && self.clicks >= req {
                 self.unlock_popup = Some(skin.name());
                 self.unlock_timer = 3.0;
             }
@@ -93,6 +127,10 @@ impl CatGame {
 
         if self.bounce > 0.0 {
             self.bounce = (self.bounce - dt * 5.0).max(0.0);
+        }
+
+        if self.crit_timer > 0.0 {
+            self.crit_timer = (self.crit_timer - dt).max(0.0);
         }
     }
 
