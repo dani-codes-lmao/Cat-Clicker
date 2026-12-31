@@ -29,10 +29,14 @@ impl eframe::App for CatApp {
 }
 
 fn main() -> eframe::Result<()> {
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))
+        .expect("Failed to load icon.png");
+
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_maximized(true)
-            .with_decorations(false),
+            .with_decorations(false)
+            .with_icon(icon),
         ..Default::default()
     };
 
