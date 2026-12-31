@@ -18,6 +18,7 @@ pub struct SaveData {
     pub auto_petter_lvl: u32,
     pub crit_boost_lvl: u32,
     pub golden_treats_lvl: u32,
+    pub seen_upgrades: bool,
 }
 
 impl Default for SaveData {
@@ -32,6 +33,7 @@ impl Default for SaveData {
             auto_petter_lvl: 0,
             crit_boost_lvl: 0,
             golden_treats_lvl: 0,
+            seen_upgrades: false,
         }
     }
 }
@@ -130,6 +132,7 @@ impl SaveData {
             auto_petter_lvl: game.auto_petter_lvl,
             crit_boost_lvl: game.crit_boost_lvl,
             golden_treats_lvl: game.golden_treats_lvl,
+            seen_upgrades: game.seen_upgrades,
         }
     }
 
