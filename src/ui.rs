@@ -3,22 +3,29 @@ use eframe::egui;
 
 pub fn draw_game(ctx: &egui::Context, game: &mut CatGame) {
     egui::CentralPanel::default().show(ctx, |ui| {
-        ui.vertical_centered(|ui| {
-            ui.add_space(25.0);
-            ui.heading(format!("Cat Points: {}", game.points));
-            ui.add_space(20.0);
+        ui.centered_and_justified(|ui| {
+            ui.vertical_centered(|ui| {
+                let total_height = 420.0;
+                let top_offset = ((ui.available_height() - total_height) / 2.0).max(0.0);
+                ui.add_space(top_offset);
 
-            let cat_image = egui::Image::new(egui::include_image!("../assets/cat.png"))
-                .max_size(egui::vec2(200.0, 200.0));
+                ui.heading(
+                    egui::RichText::new(format!("Cat Points: {}", game.points)).size(36.0),
+                );
+                ui.add_space(20.0);
 
-            let cat_button = egui::Button::image(cat_image).frame(false);
+                let cat_image = egui::Image::new(egui::include_image!("../assets/cat.png"))
+                    .max_size(egui::vec2(300.0, 300.0));
 
-            if ui.add(cat_button).clicked() {
-                game.pet_cat();
-            }
+                let cat_button = egui::Button::image(cat_image).frame(false);
 
-            ui.add_space(15.0);
-            ui.label("Click the cat!");
+                if ui.add(cat_button).clicked() {
+                    game.pet_cat();
+                }
+
+                ui.add_space(20.0);
+                ui.label(egui::RichText::new("Click the cat! (Press ESC to quit)").size(18.0));
+            });
         });
     });
 }
