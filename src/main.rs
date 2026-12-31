@@ -5,9 +5,11 @@ mod cats;
 mod game;
 mod nowplaying;
 mod save;
+mod saveeditor;
 mod settings;
 mod shop;
 mod shopbutton;
+mod slider;
 mod sound;
 mod ui;
 
