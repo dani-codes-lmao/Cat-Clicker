@@ -1,5 +1,6 @@
 use crate::backgroundmusic::BackgroundMusic;
-use crate::game::{CatGame, CatSkin};
+use crate::cats::CatSkin;
+use crate::game::CatGame;
 use crate::save;
 use eframe::egui;
 
