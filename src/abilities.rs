@@ -165,6 +165,11 @@ impl CatGame {
                     self.add_progress(gain, gain);
                 }
             }
+            CatSkin::CapybaraCat => {
+                let gain = 250 + bonus;
+                self.bounce = 1.25;
+                self.add_progress(gain, gain);
+            }
         }
     }
 
@@ -178,6 +183,7 @@ impl CatGame {
                 let skin_auto = match self.current_skin {
                     CatSkin::BlueCat => 2,
                     CatSkin::KingCat => 25,
+                    CatSkin::CapybaraCat => 100,
                     _ => 0,
                 };
                 let auto_clicks = skin_auto + (self.auto_petter_lvl as u64);
@@ -185,12 +191,21 @@ impl CatGame {
                 let total_points = auto_clicks + treat_points;
 
                 if total_points > 0 {
-                    let color = if self.current_skin == CatSkin::KingCat {
-                        [255_u8, 215_u8, 70_u8]
-                    } else {
-                        [95_u8, 195_u8, 255_u8]
+                    let (label, color) = match self.current_skin {
+                        CatSkin::KingCat => (
+                            format!("ROYAL +{}", total_points),
+                            [255_u8, 215_u8, 70_u8],
+                        ),
+                        CatSkin::CapybaraCat => (
+                            format!("CHILL +{}", total_points),
+                            [255_u8, 175_u8, 95_u8],
+                        ),
+                        _ => (
+                            format!("AUTO +{}", total_points),
+                            [95_u8, 195_u8, 255_u8],
+                        ),
                     };
-                    self.trigger_effect(format!("AUTO +{}", total_points), color, 0.85);
+                    self.trigger_effect(label, color, 0.85);
                     self.add_progress(total_points, auto_clicks);
                 }
             }
