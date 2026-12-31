@@ -10,6 +10,7 @@ pub enum CatSkin {
     GreenCat,
     BlueCat,
     PurpleCat,
+    RichCat,
 }
 
 impl CatSkin {
@@ -22,6 +23,7 @@ impl CatSkin {
             CatSkin::GreenCat,
             CatSkin::BlueCat,
             CatSkin::PurpleCat,
+            CatSkin::RichCat,
         ]
     }
 
@@ -34,6 +36,7 @@ impl CatSkin {
             CatSkin::GreenCat => "Green Cat",
             CatSkin::BlueCat => "Blue Cat",
             CatSkin::PurpleCat => "Purple Cat",
+            CatSkin::RichCat => "Rich Cat",
         }
     }
 
@@ -46,6 +49,7 @@ impl CatSkin {
             CatSkin::GreenCat => "15% chance for +7 Lucky Clover",
             CatSkin::BlueCat => "Auto-pets +2 every second",
             CatSkin::PurpleCat => "+3 per click & 1% chance for +100 Jackpot",
+            CatSkin::RichCat => "+5 per click & 10% chance for +50 Gold Rush",
         }
     }
 
@@ -58,6 +62,7 @@ impl CatSkin {
             CatSkin::GreenCat => 500,
             CatSkin::BlueCat => 1000,
             CatSkin::PurpleCat => 2500,
+            CatSkin::RichCat => 5000,
         }
     }
 
@@ -70,6 +75,7 @@ impl CatSkin {
             CatSkin::GreenCat => egui::Image::new(egui::include_image!("../assets/greencat.png")),
             CatSkin::BlueCat => egui::Image::new(egui::include_image!("../assets/bluecat.png")),
             CatSkin::PurpleCat => egui::Image::new(egui::include_image!("../assets/purplecat.png")),
+            CatSkin::RichCat => egui::Image::new(egui::include_image!("../assets/richcat.png")),
         }
     }
 }
