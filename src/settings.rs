@@ -105,6 +105,7 @@ pub fn draw_settings(ctx: &egui::Context, game: &mut CatGame, music: &Background
 
                         if volume_slider(ui, &mut game.music_volume) {
                             music.set_volume(game.music_volume);
+                            game.dirty = true;
                         }
 
                         ui.add_sized(
@@ -132,7 +133,9 @@ pub fn draw_settings(ctx: &egui::Context, game: &mut CatGame, music: &Background
                             ),
                         );
 
-                        volume_slider(ui, &mut game.sfx_volume);
+                        if volume_slider(ui, &mut game.sfx_volume) {
+                            game.dirty = true;
+                        }
 
                         ui.add_sized(
                             [42.0, 20.0],
