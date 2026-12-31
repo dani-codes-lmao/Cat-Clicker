@@ -1,5 +1,6 @@
 use crate::cats::CatSkin;
 use crate::save::SaveData;
+use crate::upgrades::UpgradeKind;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 pub struct CatGame {
@@ -8,8 +9,13 @@ pub struct CatGame {
     pub current_skin: CatSkin,
     pub shop_open: bool,
     pub settings_open: bool,
+    pub upgrades_open: bool,
     pub music_volume: f32,
     pub sfx_volume: f32,
+    pub click_power_lvl: u32,
+    pub auto_petter_lvl: u32,
+    pub crit_boost_lvl: u32,
+    pub golden_treats_lvl: u32,
     pub unlock_popup: Option<&'static str>,
     pub unlock_timer: f32,
     pub bounce: f32,
@@ -40,8 +46,13 @@ impl CatGame {
             current_skin: data.current_skin,
             shop_open: false,
             settings_open: false,
+            upgrades_open: false,
             music_volume: data.music_volume.clamp(0.0, 1.0),
             sfx_volume: data.sfx_volume.clamp(0.0, 1.0),
+            click_power_lvl: data.click_power_lvl,
+            auto_petter_lvl: data.auto_petter_lvl,
+            crit_boost_lvl: data.crit_boost_lvl,
+            golden_treats_lvl: data.golden_treats_lvl,
             unlock_popup: None,
             unlock_timer: 0.0,
             bounce: 0.0,
@@ -65,18 +76,34 @@ impl CatGame {
         game
     }
 
-    fn next_rand_percent(&mut self) -> u64 {
-        self.rng_state = self
-            .rng_state
-            .wrapping_mul(6364136223846793005)
-            .wrapping_add(1442695040888963407);
-        (self.rng_state >> 32) % 100
+    pub fn upgrade_level(&self, kind: UpgradeKind) -> u32 {
+        match kind {
+            UpgradeKind::ClickPower => self.click_power_lvl,
+            UpgradeKind::AutoPetter => self.auto_petter_lvl,
+            UpgradeKind::CritBoost => self.crit_boost_lvl,
+            UpgradeKind::GoldenTreats => self.golden_treats_lvl,
+        }
     }
 
-    fn add_progress(&mut self, amount: u64) {
+    pub fn buy_upgrade(&mut self, kind: UpgradeKind) {
+        let level = self.upgrade_level(kind);
+        let cost = kind.cost(level);
+        if self.points >= cost {
+            self.points -= cost;
+            match kind {
+                UpgradeKind::ClickPower => self.click_power_lvl += 1,
+                UpgradeKind::AutoPetter => self.auto_petter_lvl += 1,
+                UpgradeKind::CritBoost => self.crit_boost_lvl += 1,
+                UpgradeKind::GoldenTreats => self.golden_treats_lvl += 1,
+            }
+            self.dirty = true;
+        }
+    }
+
+    pub fn add_progress(&mut self, points_gain: u64, clicks_gain: u64) {
         let prev_clicks = self.clicks;
-        self.points += amount;
-        self.clicks += amount;
+        self.points += points_gain;
+        self.clicks += clicks_gain;
         self.dirty = true;
 
         for &skin in CatSkin::all() {
@@ -88,120 +115,10 @@ impl CatGame {
         }
     }
 
-    fn trigger_effect(&mut self, text: String, color: [u8; 3], bounce: f32) {
-        self.effect_text = Some(text);
-        self.effect_color = color;
-        self.effect_timer = 1.0;
-        self.bounce = bounce;
-    }
-
-    pub fn pet_cat(&mut self) {
-        let roll = self.next_rand_percent();
-
-        match self.current_skin {
-            CatSkin::Default => {
-                self.bounce = 1.0;
-                self.add_progress(1);
-            }
-            CatSkin::BlackCat => {
-                if roll < 5 {
-                    self.trigger_effect("CRITICAL! +10".to_string(), [255, 210, 45], 1.45);
-                    self.add_progress(10);
-                } else {
-                    self.bounce = 1.0;
-                    self.add_progress(1);
-                }
-            }
-            CatSkin::WhiteCat => {
-                self.bounce = 1.1;
-                self.add_progress(2);
-            }
-            CatSkin::RedCat => {
-                if self.combo_window > 0.0 {
-                    self.combo_count = (self.combo_count + 1).min(5);
-                } else {
-                    self.combo_count = 1;
-                }
-                self.combo_window = 0.55;
-
-                if self.combo_count > 1 {
-                    let text = format!("RAGE x{}! +{}", self.combo_count, self.combo_count);
-                    self.trigger_effect(text, [255, 95, 95], 1.2);
-                } else {
-                    self.bounce = 1.0;
-                }
-                self.add_progress(self.combo_count);
-            }
-            CatSkin::GreenCat => {
-                if roll < 15 {
-                    self.trigger_effect("LUCKY! +7".to_string(), [95, 235, 130], 1.35);
-                    self.add_progress(7);
-                } else {
-                    self.bounce = 1.0;
-                    self.add_progress(1);
-                }
-            }
-            CatSkin::BlueCat => {
-                self.bounce = 1.0;
-                self.add_progress(1);
-            }
-            CatSkin::PurpleCat => {
-                if roll < 1 {
-                    self.trigger_effect("JACKPOT! +100".to_string(), [205, 125, 255], 1.65);
-                    self.add_progress(100);
-                } else {
-                    self.bounce = 1.15;
-                    self.add_progress(3);
-                }
-            }
-            CatSkin::RichCat => {
-                if roll < 10 {
-                    self.trigger_effect("GOLD RUSH! +50".to_string(), [255, 225, 85], 1.55);
-                    self.add_progress(50);
-                } else {
-                    self.bounce = 1.2;
-                    self.add_progress(5);
-                }
-            }
-        }
-    }
-
-    pub fn tick(&mut self, dt: f32) {
-        if self.unlock_timer > 0.0 {
-            self.unlock_timer = (self.unlock_timer - dt).max(0.0);
-            if self.unlock_timer == 0.0 {
-                self.unlock_popup = None;
-            }
-        }
-
-        if self.bounce > 0.0 {
-            self.bounce = (self.bounce - dt * 5.0).max(0.0);
-        }
-
-        if self.effect_timer > 0.0 {
-            self.effect_timer = (self.effect_timer - dt).max(0.0);
-            if self.effect_timer == 0.0 {
-                self.effect_text = None;
-            }
-        }
-
-        if self.combo_window > 0.0 {
-            self.combo_window = (self.combo_window - dt).max(0.0);
-            if self.combo_window == 0.0 {
-                self.combo_count = 0;
-            }
-        }
-
-        if self.current_skin == CatSkin::BlueCat {
-            self.auto_timer += dt;
-            if self.auto_timer >= 1.0 {
-                self.auto_timer -= 1.0;
-                self.trigger_effect("AUTO +2".to_string(), [95, 195, 255], 0.85);
-                self.add_progress(2);
-            }
-        } else {
-            self.auto_timer = 0.0;
-        }
+    pub fn has_passive_income(&self) -> bool {
+        self.current_skin == CatSkin::BlueCat
+            || self.auto_petter_lvl > 0
+            || self.golden_treats_lvl > 0
     }
 
     pub fn is_unlocked(&self, skin: CatSkin) -> bool {
@@ -221,6 +138,10 @@ impl CatGame {
 
     pub fn toggle_settings(&mut self) {
         self.settings_open = !self.settings_open;
+    }
+
+    pub fn toggle_upgrades(&mut self) {
+        self.upgrades_open = !self.upgrades_open;
     }
 
     pub fn save_if_needed(&mut self) {
