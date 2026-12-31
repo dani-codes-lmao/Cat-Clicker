@@ -94,25 +94,56 @@ pub fn draw_settings(ctx: &egui::Context, game: &mut CatGame, music: &Background
                 .inner_margin(egui::Margin::symmetric(18.0, 14.0))
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
-                        ui.label(
-                            egui::RichText::new("Music")
-                                .size(16.0)
-                                .color(egui::Color32::WHITE),
+                        ui.add_sized(
+                            [52.0, 20.0],
+                            egui::Label::new(
+                                egui::RichText::new("Music")
+                                    .size(16.0)
+                                    .color(egui::Color32::WHITE),
+                            ),
                         );
-                        ui.add_space(6.0);
 
                         if volume_slider(ui, &mut game.music_volume) {
                             music.set_volume(game.music_volume);
                         }
 
-                        ui.add_space(6.0);
-                        ui.label(
-                            egui::RichText::new(format!(
-                                "{}%",
-                                (game.music_volume * 100.0).round() as u32
-                            ))
-                            .size(15.0)
-                            .color(egui::Color32::from_rgb(210, 210, 210)),
+                        ui.add_sized(
+                            [42.0, 20.0],
+                            egui::Label::new(
+                                egui::RichText::new(format!(
+                                    "{}%",
+                                    (game.music_volume * 100.0).round() as u32
+                                ))
+                                .size(15.0)
+                                .color(egui::Color32::from_rgb(210, 210, 210)),
+                            ),
+                        );
+                    });
+
+                    ui.add_space(10.0);
+
+                    ui.horizontal(|ui| {
+                        ui.add_sized(
+                            [52.0, 20.0],
+                            egui::Label::new(
+                                egui::RichText::new("Meow")
+                                    .size(16.0)
+                                    .color(egui::Color32::WHITE),
+                            ),
+                        );
+
+                        volume_slider(ui, &mut game.sfx_volume);
+
+                        ui.add_sized(
+                            [42.0, 20.0],
+                            egui::Label::new(
+                                egui::RichText::new(format!(
+                                    "{}%",
+                                    (game.sfx_volume * 100.0).round() as u32
+                                ))
+                                .size(15.0)
+                                .color(egui::Color32::from_rgb(210, 210, 210)),
+                            ),
                         );
                     });
                 });
