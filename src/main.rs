@@ -2,6 +2,7 @@
 
 mod backgroundmusic;
 mod game;
+mod nowplaying;
 mod settings;
 mod shop;
 mod shopbutton;
