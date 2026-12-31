@@ -6,7 +6,7 @@ pub const SONG_LIST_JSON: &str = include_str!("../assets/sounds/songlist.json");
 
 pub struct BackgroundMusic {
     _stream: Option<OutputStream>,
-    _sink: Option<Sink>,
+    sink: Option<Sink>,
 }
 
 impl BackgroundMusic {
@@ -14,14 +14,14 @@ impl BackgroundMusic {
         let Ok((stream, handle)) = OutputStream::try_default() else {
             return Self {
                 _stream: None,
-                _sink: None,
+                sink: None,
             };
         };
 
         let Ok(sink) = Sink::try_new(&handle) else {
             return Self {
                 _stream: Some(stream),
-                _sink: None,
+                sink: None,
             };
         };
 
@@ -33,7 +33,13 @@ impl BackgroundMusic {
 
         Self {
             _stream: Some(stream),
-            _sink: Some(sink),
+            sink: Some(sink),
+        }
+    }
+
+    pub fn set_volume(&self, volume: f32) {
+        if let Some(sink) = &self.sink {
+            sink.set_volume(volume.clamp(0.0, 1.0));
         }
     }
 }
