@@ -21,6 +21,7 @@ pub struct CatGame {
     pub auto_timer: f32,
     pub rng_state: u64,
     pub dirty: bool,
+    pub dev_prompt_open: bool,
     pub dev_key_input: String,
     pub dev_unlocked: bool,
 }
@@ -52,6 +53,7 @@ impl CatGame {
             auto_timer: 0.0,
             rng_state: seed ^ 0x5bf03635,
             dirty: false,
+            dev_prompt_open: false,
             dev_key_input: String::new(),
             dev_unlocked: false,
         };
