@@ -3,8 +3,7 @@ use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;
 
-const MAGIC: &[u8; 8] = b"CATSAVE1";
-const SECRET_KEY: &[u8] = b"M3owCl1ck3r_S3cr3t_K3y_2026!";
+const MAGIC: &[u8; 8] = b"CATSAVE2";
 
 #[derive(Serialize, Deserialize)]
 pub struct SaveData {
@@ -27,6 +26,29 @@ impl Default for SaveData {
     }
 }
 
+fn derived_key() -> Vec<u8> {
+    let build_secret = option_env!("SAVE_SECRET_KEY").unwrap_or("LOCAL_DEV_KEY");
+    let user = std::env::var("USERNAME")
+        .or_else(|_| std::env::var("USER"))
+        .unwrap_or_default();
+    let host = std::env::var("COMPUTERNAME")
+        .or_else(|_| std::env::var("HOSTNAME"))
+        .unwrap_or_default();
+
+    let combined = format!("{}:{}:{}", build_secret, user, host);
+    let mut state = fnv1a_hash(combined.as_bytes());
+    let mut key = Vec::with_capacity(64);
+
+    for _ in 0..8 {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        key.extend_from_slice(&state.to_le_bytes());
+    }
+
+    key
+}
+
 fn fnv1a_hash(data: &[u8]) -> u64 {
     let mut hash: u64 = 0xcbf29ce484222325;
     for &byte in data {
@@ -36,10 +58,18 @@ fn fnv1a_hash(data: &[u8]) -> u64 {
     hash
 }
 
-fn xor_transform(data: &[u8]) -> Vec<u8> {
+fn keyed_checksum(data: &[u8], key: &[u8]) -> u64 {
+    let mut mixed = Vec::with_capacity(key.len() * 2 + data.len());
+    mixed.extend_from_slice(key);
+    mixed.extend_from_slice(data);
+    mixed.extend_from_slice(key);
+    fnv1a_hash(&mixed)
+}
+
+fn xor_transform(data: &[u8], key: &[u8]) -> Vec<u8> {
     data.iter()
         .enumerate()
-        .map(|(i, &b)| b ^ SECRET_KEY[i % SECRET_KEY.len()] ^ ((i as u8).wrapping_mul(31)))
+        .map(|(i, &b)| b ^ key[i % key.len()] ^ ((i as u8).wrapping_mul(31)))
         .collect()
 }
 
@@ -63,10 +93,11 @@ impl SaveData {
             return Self::default();
         }
 
+        let key = derived_key();
         let stored_hash = u64::from_le_bytes(bytes[8..16].try_into().unwrap_or([0; 8]));
-        let decrypted = xor_transform(&bytes[16..]);
+        let decrypted = xor_transform(&bytes[16..], &key);
 
-        if fnv1a_hash(&decrypted) != stored_hash {
+        if keyed_checksum(&decrypted, &key) != stored_hash {
             return Self::default();
         }
 
@@ -89,8 +120,9 @@ impl SaveData {
             return;
         };
 
-        let hash = fnv1a_hash(&raw_json);
-        let encrypted = xor_transform(&raw_json);
+        let key = derived_key();
+        let hash = keyed_checksum(&raw_json, &key);
+        let encrypted = xor_transform(&raw_json, &key);
 
         let mut out = Vec::with_capacity(16 + encrypted.len());
         out.extend_from_slice(MAGIC);
