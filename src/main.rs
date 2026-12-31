@@ -1,6 +1,7 @@
 #![windows_subsystem = "windows"]
 
 mod abilities;
+mod arrow;
 mod backgroundmusic;
 mod cats;
 mod effects;
