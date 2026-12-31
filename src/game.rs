@@ -29,6 +29,8 @@ pub struct CatGame {
     pub clicks: u64,
     pub current_skin: CatSkin,
     pub shop_open: bool,
+    pub settings_open: bool,
+    pub music_volume: f32,
     pub unlock_popup: Option<&'static str>,
     pub unlock_timer: f32,
     pub bounce: f32,
@@ -41,6 +43,8 @@ impl CatGame {
             clicks: 0,
             current_skin: CatSkin::Default,
             shop_open: false,
+            settings_open: false,
+            music_volume: 0.35,
             unlock_popup: None,
             unlock_timer: 0.0,
             bounce: 0.0,
@@ -85,5 +89,9 @@ impl CatGame {
 
     pub fn toggle_shop(&mut self) {
         self.shop_open = !self.shop_open;
+    }
+
+    pub fn toggle_settings(&mut self) {
+        self.settings_open = !self.settings_open;
     }
 }
