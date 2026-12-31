@@ -1,5 +1,6 @@
 use crate::cats::CatSkin;
 use crate::game::CatGame;
+use crate::resize;
 use eframe::egui;
 
 pub fn draw_shop(ctx: &egui::Context, game: &mut CatGame) {
@@ -38,8 +39,7 @@ pub fn draw_shop(ctx: &egui::Context, game: &mut CatGame) {
                                 let equipped = game.current_skin == skin;
 
                                 ui.horizontal(|ui| {
-                                    let img = skin.image().max_size(egui::vec2(56.0, 56.0));
-                                    ui.add(img);
+                                    resize::add_cat_thumbnail(ui, skin, 56.0);
 
                                     ui.vertical(|ui| {
                                         ui.strong(skin.name());
