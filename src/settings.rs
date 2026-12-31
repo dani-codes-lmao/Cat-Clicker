@@ -58,6 +58,7 @@ fn volume_slider(ui: &mut egui::Ui, value: &mut f32) -> bool {
 pub fn draw_settings(ctx: &egui::Context, game: &mut CatGame, music: &BackgroundMusic) {
     egui::Area::new(egui::Id::new("settings_button_area"))
         .anchor(egui::Align2::RIGHT_TOP, egui::vec2(-20.0, 20.0))
+        .order(egui::Order::Foreground)
         .show(ctx, |ui| {
             let (rect, response) =
                 ui.allocate_exact_size(egui::vec2(42.0, 42.0), egui::Sense::click());
@@ -106,9 +107,12 @@ pub fn draw_settings(ctx: &egui::Context, game: &mut CatGame, music: &Background
 
                         ui.add_space(6.0);
                         ui.label(
-                            egui::RichText::new(format!("{}%", (game.music_volume * 100.0).round() as u32))
-                                .size(15.0)
-                                .color(egui::Color32::from_rgb(210, 210, 210)),
+                            egui::RichText::new(format!(
+                                "{}%",
+                                (game.music_volume * 100.0).round() as u32
+                            ))
+                            .size(15.0)
+                            .color(egui::Color32::from_rgb(210, 210, 210)),
                         );
                     });
                 });
