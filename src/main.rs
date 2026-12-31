@@ -1,11 +1,13 @@
 #![windows_subsystem = "windows"]
 
+mod backgroundmusic;
 mod game;
 mod shop;
 mod shopbutton;
 mod sound;
 mod ui;
 
+use backgroundmusic::BackgroundMusic;
 use eframe::egui;
 use game::CatGame;
 use sound::SoundPlayer;
@@ -13,6 +15,7 @@ use sound::SoundPlayer;
 struct CatApp {
     game: CatGame,
     sound: SoundPlayer,
+    _music: BackgroundMusic,
 }
 
 impl Default for CatApp {
@@ -20,6 +23,7 @@ impl Default for CatApp {
         Self {
             game: CatGame::new(),
             sound: SoundPlayer::new(),
+            _music: BackgroundMusic::new(),
         }
     }
 }
