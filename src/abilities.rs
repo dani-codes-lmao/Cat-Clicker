@@ -98,6 +98,73 @@ impl CatGame {
                     self.add_progress(gain, gain);
                 }
             }
+            CatSkin::PartyCat => {
+                if roll < (20 + crit_bonus) {
+                    let gain = 77 + bonus;
+                    self.trigger_effect(
+                        format!("CONFETTI! +{}", gain),
+                        [255_u8, 110_u8, 215_u8],
+                        1.6,
+                    );
+                    self.add_progress(gain, gain);
+                } else {
+                    let gain = 8 + bonus;
+                    self.bounce = 1.25;
+                    self.add_progress(gain, gain);
+                }
+            }
+            CatSkin::Cat2027 => {
+                let roll_thousand = self.next_rand_percent() * 10 + (roll % 10);
+                let threshold = 27 + (crit_bonus * 10);
+                if roll_thousand < threshold {
+                    let gain = 2027 + bonus;
+                    self.trigger_effect(
+                        format!("HAPPY 2027! +{}", gain),
+                        [95_u8, 245_u8, 255_u8],
+                        1.85,
+                    );
+                    self.add_progress(gain, gain);
+                } else {
+                    let gain = 20 + bonus;
+                    self.bounce = 1.3;
+                    self.add_progress(gain, gain);
+                }
+            }
+            CatSkin::KingCat => {
+                let gain = 35 + bonus;
+                self.bounce = 1.35;
+                self.add_progress(gain, gain);
+            }
+            CatSkin::CyberCat => {
+                if roll < (12 + crit_bonus) {
+                    let gain = 600 + bonus;
+                    self.trigger_effect(
+                        format!("OVERDRIVE! +{}", gain),
+                        [0_u8, 255_u8, 210_u8],
+                        1.75,
+                    );
+                    self.add_progress(gain, gain);
+                } else {
+                    let gain = 60 + bonus;
+                    self.bounce = 1.3;
+                    self.add_progress(gain, gain);
+                }
+            }
+            CatSkin::WizardCat => {
+                if roll < (8 + crit_bonus) {
+                    let gain = (120 + bonus) * 3;
+                    self.trigger_effect(
+                        format!("ARCANE 3X! +{}", gain),
+                        [180_u8, 130_u8, 255_u8],
+                        1.8,
+                    );
+                    self.add_progress(gain, gain);
+                } else {
+                    let gain = 120 + bonus;
+                    self.bounce = 1.35;
+                    self.add_progress(gain, gain);
+                }
+            }
         }
     }
 
@@ -108,21 +175,22 @@ impl CatGame {
             self.auto_timer += dt;
             if self.auto_timer >= 1.0 {
                 self.auto_timer -= 1.0;
-                let skin_auto = if self.current_skin == CatSkin::BlueCat {
-                    2
-                } else {
-                    0
+                let skin_auto = match self.current_skin {
+                    CatSkin::BlueCat => 2,
+                    CatSkin::KingCat => 25,
+                    _ => 0,
                 };
                 let auto_clicks = skin_auto + (self.auto_petter_lvl as u64);
                 let treat_points = (self.golden_treats_lvl as u64) * 5;
                 let total_points = auto_clicks + treat_points;
 
                 if total_points > 0 {
-                    self.trigger_effect(
-                        format!("AUTO +{}", total_points),
-                        [95_u8, 195_u8, 255_u8],
-                        0.85,
-                    );
+                    let color = if self.current_skin == CatSkin::KingCat {
+                        [255_u8, 215_u8, 70_u8]
+                    } else {
+                        [95_u8, 195_u8, 255_u8]
+                    };
+                    self.trigger_effect(format!("AUTO +{}", total_points), color, 0.85);
                     self.add_progress(total_points, auto_clicks);
                 }
             }
