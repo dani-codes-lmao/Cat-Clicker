@@ -2,6 +2,7 @@ use rodio::{Decoder, OutputStream, Sink, Source};
 use std::io::Cursor;
 
 const MUSIC_BYTES: &[u8] = include_bytes!("../assets/sounds/backgroundmusic.mp3");
+pub const SONG_LIST_JSON: &str = include_str!("../assets/sounds/songlist.json");
 
 pub struct BackgroundMusic {
     _stream: Option<OutputStream>,
