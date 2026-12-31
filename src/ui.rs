@@ -1,7 +1,7 @@
 use crate::backgroundmusic::BackgroundMusic;
 use crate::game::CatGame;
 use crate::sound::SoundPlayer;
-use crate::{settings, shop, shopbutton};
+use crate::{nowplaying, settings, shop, shopbutton};
 use eframe::egui;
 
 pub fn draw_game(
@@ -52,6 +52,7 @@ pub fn draw_game(
             );
         });
 
+    nowplaying::draw_now_playing(ctx, music);
     settings::draw_settings(ctx, game, music);
     shop::draw_shop(ctx, game);
 
@@ -86,7 +87,7 @@ pub fn draw_game(
 
                 if response.clicked() {
                     game.pet_cat();
-                    sound.play_meow();
+                    sound.play_meow(game.sfx_volume);
                 }
 
                 ui.add_space(20.0);
