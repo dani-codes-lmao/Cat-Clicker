@@ -12,6 +12,7 @@ mod shopbutton;
 mod slider;
 mod sound;
 mod ui;
+mod upgrades;
 
 use backgroundmusic::BackgroundMusic;
 use eframe::egui;
