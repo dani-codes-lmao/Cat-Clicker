@@ -10,6 +10,7 @@ pub struct CatGame {
     pub shop_open: bool,
     pub settings_open: bool,
     pub upgrades_open: bool,
+    pub seen_upgrades: bool,
     pub music_volume: f32,
     pub sfx_volume: f32,
     pub click_power_lvl: u32,
@@ -47,6 +48,7 @@ impl CatGame {
             shop_open: false,
             settings_open: false,
             upgrades_open: false,
+            seen_upgrades: data.seen_upgrades,
             music_volume: data.music_volume.clamp(0.0, 1.0),
             sfx_volume: data.sfx_volume.clamp(0.0, 1.0),
             click_power_lvl: data.click_power_lvl,
@@ -142,6 +144,10 @@ impl CatGame {
 
     pub fn toggle_upgrades(&mut self) {
         self.upgrades_open = !self.upgrades_open;
+        if self.upgrades_open && !self.seen_upgrades {
+            self.seen_upgrades = true;
+            self.dirty = true;
+        }
     }
 
     pub fn save_if_needed(&mut self) {
