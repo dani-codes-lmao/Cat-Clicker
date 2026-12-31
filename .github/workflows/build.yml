@@ -1,4 +1,4 @@
-name: Build Windows EXE
+name: Build Windows EXE (via Ubuntu)
 
 on:
   push:
@@ -14,23 +14,28 @@ env:
 
 jobs:
   build-exe:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install MinGW Windows linker
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64
+
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
 
       - name: Build release EXE
-        run: cargo build --release
+        run: cargo build --release --target x86_64-pc-windows-gnu
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
         with:
           name: cat_clicker-windows
-          path: target/release/cat_clicker.exe
+          path: target/x86_64-pc-windows-gnu/release/cat_clicker.exe
