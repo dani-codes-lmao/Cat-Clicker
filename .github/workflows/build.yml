@@ -37,6 +37,8 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Build release EXE
+        env:
+          CAT_CLICKER_SECRET_KEY: ${{ secrets.CAT_CLICKER_SECRET_KEY }}
         run: cargo build --release --target x86_64-pc-windows-gnu
 
       - name: Upload EXE artifact
