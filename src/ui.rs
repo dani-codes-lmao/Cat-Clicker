@@ -11,13 +11,12 @@ pub fn draw_game(ctx: &egui::Context, game: &mut CatGame) {
             );
         });
 
-    shopbutton::draw_shop_button(ctx, game);
     shop::draw_shop(ctx, game);
 
     egui::CentralPanel::default().show(ctx, |ui| {
         ui.centered_and_justified(|ui| {
             ui.vertical_centered(|ui| {
-                let total_height = 420.0;
+                let total_height = 480.0;
                 let top_offset = ((ui.available_height() - total_height) / 2.0).max(0.0);
                 ui.add_space(top_offset);
 
@@ -37,6 +36,8 @@ pub fn draw_game(ctx: &egui::Context, game: &mut CatGame) {
 
                 ui.add_space(20.0);
                 ui.label(egui::RichText::new("Click the cat! (Press ESC to quit)").size(18.0));
+                ui.add_space(16.0);
+                shopbutton::draw_shop_button(ui, game);
             });
         });
     });
