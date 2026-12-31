@@ -91,7 +91,7 @@ pub fn draw_settings(ctx: &egui::Context, game: &mut CatGame, music: &Background
         .show(ctx, |ui| {
             egui::Frame::none()
                 .fill(egui::Color32::from_rgb(36, 36, 36))
-                .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(62, 62, 62)))
+                .stroke(egui::Stroke::new(1.0_f32, egui::Color32::from_rgb(62, 62, 62)))
                 .rounding(egui::Rounding::same(12.0))
                 .inner_margin(egui::Margin::symmetric(18.0, 14.0))
                 .show(ui, |ui| {
