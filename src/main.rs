@@ -1,7 +1,9 @@
 #![windows_subsystem = "windows"]
 
+mod abilities;
 mod backgroundmusic;
 mod cats;
+mod effects;
 mod game;
 mod nowplaying;
 mod save;
