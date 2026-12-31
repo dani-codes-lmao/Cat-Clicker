@@ -45,7 +45,7 @@ impl CatGame {
             unlock_timer: 0.0,
             bounce: 0.0,
             effect_text: None,
-            effect_color:,
+            effect_color: [0u8; 3],
             effect_timer: 0.0,
             combo_count: 0,
             combo_window: 0.0,
