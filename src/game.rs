@@ -152,6 +152,15 @@ impl CatGame {
                     self.add_progress(3);
                 }
             }
+            CatSkin::RichCat => {
+                if roll < 10 {
+                    self.trigger_effect("GOLD RUSH! +50".to_string(), [255, 225, 85], 1.55);
+                    self.add_progress(50);
+                } else {
+                    self.bounce = 1.2;
+                    self.add_progress(5);
+                }
+            }
         }
     }
 
