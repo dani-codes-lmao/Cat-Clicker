@@ -13,7 +13,7 @@ pub fn draw_game(
     let dt = ctx.input(|i| i.unstable_dt).min(0.1);
     game.tick(dt);
 
-    if game.unlock_timer > 0.0 || game.bounce > 0.0 {
+    if game.unlock_timer > 0.0 || game.bounce > 0.0 || game.crit_timer > 0.0 {
         ctx.request_repaint();
     }
 
@@ -77,7 +77,8 @@ pub fn draw_game(
                 } else {
                     1.0
                 };
-                let bounce_wave = (game.bounce * std::f32::consts::PI).sin() * 0.14;
+                let bounce_wave = (game.bounce.min(1.0) * std::f32::consts::PI).sin()
+                    * (0.14 * game.bounce.max(1.0));
                 let scale = press_shrink + bounce_wave;
 
                 let draw_rect =
@@ -88,6 +89,28 @@ pub fn draw_game(
                 if response.clicked() {
                     game.pet_cat();
                     sound.play_meow(game.sfx_volume);
+                }
+
+                if game.crit_timer > 0.0 {
+                    let progress = 1.0 - game.crit_timer;
+                    let float_pos = slot_rect.center_top() + egui::vec2(0.0, -10.0 - progress * 45.0);
+                    let alpha = (game.crit_timer.min(1.0) * 255.0) as u8;
+                    let font = egui::FontId::proportional(28.0);
+
+                    ui.painter().text(
+                        float_pos + egui::vec2(2.0, 2.0),
+                        egui::Align2::CENTER_CENTER,
+                        "CRITICAL! +10",
+                        font.clone(),
+                        egui::Color32::from_rgba_unmultiplied(0, 0, 0, alpha),
+                    );
+                    ui.painter().text(
+                        float_pos,
+                        egui::Align2::CENTER_CENTER,
+                        "CRITICAL! +10",
+                        font,
+                        egui::Color32::from_rgba_unmultiplied(255, 210, 45, alpha),
+                    );
                 }
 
                 ui.add_space(20.0);
