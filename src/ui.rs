@@ -1,9 +1,15 @@
+use crate::backgroundmusic::BackgroundMusic;
 use crate::game::CatGame;
 use crate::sound::SoundPlayer;
-use crate::{shop, shopbutton};
+use crate::{settings, shop, shopbutton};
 use eframe::egui;
 
-pub fn draw_game(ctx: &egui::Context, game: &mut CatGame, sound: &SoundPlayer) {
+pub fn draw_game(
+    ctx: &egui::Context,
+    game: &mut CatGame,
+    sound: &SoundPlayer,
+    music: &BackgroundMusic,
+) {
     let dt = ctx.input(|i| i.unstable_dt).min(0.1);
     game.tick(dt);
 
@@ -46,6 +52,7 @@ pub fn draw_game(ctx: &egui::Context, game: &mut CatGame, sound: &SoundPlayer) {
             );
         });
 
+    settings::draw_settings(ctx, game, music);
     shop::draw_shop(ctx, game);
 
     egui::CentralPanel::default().show(ctx, |ui| {
