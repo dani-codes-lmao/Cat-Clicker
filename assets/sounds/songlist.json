@@ -1,0 +1,20 @@
+{
+  "file": "backgroundmusic.mp3",
+  "tracks": [
+    { "index": 1, "title": "cloud watching", "timestamp": "0:00", "start_seconds": 0 },
+    { "index": 2, "title": "moonflower", "timestamp": "1:32", "start_seconds": 92 },
+    { "index": 3, "title": "ferris wheel", "timestamp": "3:42", "start_seconds": 222 },
+    { "index": 4, "title": "beach episode", "timestamp": "5:25", "start_seconds": 325 },
+    { "index": 5, "title": "cherry blossoms", "timestamp": "7:13", "start_seconds": 433 },
+    { "index": 6, "title": "coffee break", "timestamp": "9:17", "start_seconds": 557 },
+    { "index": 7, "title": "bike ride", "timestamp": "11:16", "start_seconds": 676 },
+    { "index": 8, "title": "cicadas", "timestamp": "13:45", "start_seconds": 825 },
+    { "index": 9, "title": "butterflies", "timestamp": "14:25", "start_seconds": 865 },
+    { "index": 10, "title": "summer festival", "timestamp": "15:55", "start_seconds": 955 },
+    { "index": 11, "title": "time trials", "timestamp": "18:02", "start_seconds": 1082 },
+    { "index": 12, "title": "fireflies", "timestamp": "19:47", "start_seconds": 1187 },
+    { "index": 13, "title": "paper lantern", "timestamp": "21:34", "start_seconds": 1294 },
+    { "index": 14, "title": "dreamland", "timestamp": "23:09", "start_seconds": 1389 },
+    { "index": 15, "title": "water lily", "timestamp": "24:26", "start_seconds": 1466 }
+  ]
+}
