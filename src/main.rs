@@ -7,6 +7,7 @@ mod cats;
 mod effects;
 mod game;
 mod nowplaying;
+mod resize;
 mod save;
 mod saveeditor;
 mod settings;
