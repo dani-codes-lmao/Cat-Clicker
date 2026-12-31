@@ -47,7 +47,7 @@ pub fn draw_now_playing(ctx: &egui::Context, music: &BackgroundMusic) {
         .show(ctx, |ui| {
             egui::Frame::none()
                 .fill(egui::Color32::from_rgba_unmultiplied(32, 32, 32, 220))
-                .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(62, 62, 62)))
+                .stroke(egui::Stroke::new(1.0_f32, egui::Color32::from_rgb(62, 62, 62)))
                 .rounding(egui::Rounding::same(10.0))
                 .inner_margin(egui::Margin::symmetric(14.0, 9.0))
                 .show(ui, |ui| {
