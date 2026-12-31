@@ -16,6 +16,7 @@ pub enum CatSkin {
     KingCat,
     CyberCat,
     WizardCat,
+    CapybaraCat,
 }
 
 impl CatSkin {
@@ -34,6 +35,7 @@ impl CatSkin {
             CatSkin::KingCat,
             CatSkin::CyberCat,
             CatSkin::WizardCat,
+            CatSkin::CapybaraCat,
         ]
     }
 
@@ -52,6 +54,7 @@ impl CatSkin {
             CatSkin::KingCat => "King Cat",
             CatSkin::CyberCat => "Cyber Cat",
             CatSkin::WizardCat => "Wizard Cat",
+            CatSkin::CapybaraCat => "Capybara Cat",
         }
     }
 
@@ -70,6 +73,7 @@ impl CatSkin {
             CatSkin::KingCat => "+35 per click & +25 Royal Tribute every second",
             CatSkin::CyberCat => "+60 per click & 12% chance for +600 Overdrive",
             CatSkin::WizardCat => "+120 per click & 8% chance for 3x Arcane Spell",
+            CatSkin::CapybaraCat => "+250 per click & +100 Chill Vibes every second",
         }
     }
 
@@ -88,6 +92,7 @@ impl CatSkin {
             CatSkin::KingCat => 50000,
             CatSkin::CyberCat => 100000,
             CatSkin::WizardCat => 250000,
+            CatSkin::CapybaraCat => 500000,
         }
     }
 
@@ -106,6 +111,7 @@ impl CatSkin {
             CatSkin::KingCat => egui::Image::new(egui::include_image!("../assets/kingcat.png")),
             CatSkin::CyberCat => egui::Image::new(egui::include_image!("../assets/cybercat.png")),
             CatSkin::WizardCat => egui::Image::new(egui::include_image!("../assets/wizardcat.png")),
+            CatSkin::CapybaraCat => egui::Image::new(egui::include_image!("../assets/capybaracat.png")),
         }
     }
 }
