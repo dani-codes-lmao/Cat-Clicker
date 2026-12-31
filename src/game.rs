@@ -1,4 +1,7 @@
-#[derive(Clone, Copy, PartialEq, Eq)]
+use crate::save::SaveData;
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CatSkin {
     Default,
     BlackCat,
@@ -35,28 +38,38 @@ pub struct CatGame {
     pub unlock_popup: Option<&'static str>,
     pub unlock_timer: f32,
     pub bounce: f32,
+    pub dirty: bool,
 }
 
 impl CatGame {
     pub fn new() -> Self {
-        Self {
-            points: 0,
-            clicks: 0,
-            current_skin: CatSkin::Default,
+        let data = SaveData::load();
+        let mut game = Self {
+            points: data.points,
+            clicks: data.clicks,
+            current_skin: data.current_skin,
             shop_open: false,
             settings_open: false,
-            music_volume: 0.35,
-            sfx_volume: 0.85,
+            music_volume: data.music_volume.clamp(0.0, 1.0),
+            sfx_volume: data.sfx_volume.clamp(0.0, 1.0),
             unlock_popup: None,
             unlock_timer: 0.0,
             bounce: 0.0,
+            dirty: false,
+        };
+
+        if !game.is_unlocked(game.current_skin) {
+            game.current_skin = CatSkin::Default;
         }
+
+        game
     }
 
     pub fn pet_cat(&mut self) {
         self.points += 1;
         self.clicks += 1;
         self.bounce = 1.0;
+        self.dirty = true;
 
         for &skin in CatSkin::all() {
             if skin.required_clicks() > 0 && self.clicks == skin.required_clicks() {
@@ -84,8 +97,9 @@ impl CatGame {
     }
 
     pub fn equip_skin(&mut self, skin: CatSkin) {
-        if self.is_unlocked(skin) {
+        if self.is_unlocked(skin) && self.current_skin != skin {
             self.current_skin = skin;
+            self.dirty = true;
         }
     }
 
@@ -95,5 +109,12 @@ impl CatGame {
 
     pub fn toggle_settings(&mut self) {
         self.settings_open = !self.settings_open;
+    }
+
+    pub fn save_if_needed(&mut self) {
+        if self.dirty {
+            SaveData::from_game(self).save();
+            self.dirty = false;
+        }
     }
 }
