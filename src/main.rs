@@ -35,7 +35,6 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_maximized(true)
-            .with_decorations(false)
             .with_icon(icon),
         ..Default::default()
     };
