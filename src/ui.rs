@@ -1,8 +1,7 @@
 use crate::backgroundmusic::BackgroundMusic;
-use crate::cats::CatSkin;
 use crate::game::CatGame;
 use crate::sound::SoundPlayer;
-use crate::{nowplaying, settings, shop, shopbutton};
+use crate::{nowplaying, settings, shop, shopbutton, upgrades};
 use eframe::egui;
 
 pub fn draw_game(
@@ -17,7 +16,7 @@ pub fn draw_game(
     if game.unlock_timer > 0.0
         || game.bounce > 0.0
         || game.effect_timer > 0.0
-        || game.current_skin == CatSkin::BlueCat
+        || game.has_passive_income()
     {
         ctx.request_repaint();
     }
@@ -59,6 +58,7 @@ pub fn draw_game(
 
     nowplaying::draw_now_playing(ctx, music);
     settings::draw_settings(ctx, game, music);
+    upgrades::draw_upgrades(ctx, game);
     shop::draw_shop(ctx, game);
 
     egui::CentralPanel::default().show(ctx, |ui| {
