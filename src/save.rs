@@ -7,12 +7,17 @@ use std::path::PathBuf;
 const MAGIC: &[u8; 8] = b"CATSAVE2";
 
 #[derive(Serialize, Deserialize)]
+#[serde(default)]
 pub struct SaveData {
     pub points: u64,
     pub clicks: u64,
     pub current_skin: CatSkin,
     pub music_volume: f32,
     pub sfx_volume: f32,
+    pub click_power_lvl: u32,
+    pub auto_petter_lvl: u32,
+    pub crit_boost_lvl: u32,
+    pub golden_treats_lvl: u32,
 }
 
 impl Default for SaveData {
@@ -23,6 +28,10 @@ impl Default for SaveData {
             current_skin: CatSkin::Default,
             music_volume: 0.35,
             sfx_volume: 0.85,
+            click_power_lvl: 0,
+            auto_petter_lvl: 0,
+            crit_boost_lvl: 0,
+            golden_treats_lvl: 0,
         }
     }
 }
@@ -117,6 +126,10 @@ impl SaveData {
             current_skin: game.current_skin,
             music_volume: game.music_volume,
             sfx_volume: game.sfx_volume,
+            click_power_lvl: game.click_power_lvl,
+            auto_petter_lvl: game.auto_petter_lvl,
+            crit_boost_lvl: game.crit_boost_lvl,
+            golden_treats_lvl: game.golden_treats_lvl,
         }
     }
 
