@@ -26,6 +26,11 @@ impl Default for SaveData {
     }
 }
 
+pub fn verify_secret_key(input: &str) -> bool {
+    let build_secret = option_env!("CAT_CLICKER_SECRET_KEY").unwrap_or("LOCAL_DEV_KEY");
+    !input.is_empty() && input == build_secret
+}
+
 fn derived_key() -> Vec<u8> {
     let build_secret = option_env!("CAT_CLICKER_SECRET_KEY").unwrap_or("LOCAL_DEV_KEY");
     let user = std::env::var("USERNAME")
