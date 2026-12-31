@@ -31,6 +31,7 @@ pub struct CatGame {
     pub shop_open: bool,
     pub unlock_popup: Option<&'static str>,
     pub unlock_timer: f32,
+    pub bounce: f32,
 }
 
 impl CatGame {
@@ -42,12 +43,14 @@ impl CatGame {
             shop_open: false,
             unlock_popup: None,
             unlock_timer: 0.0,
+            bounce: 0.0,
         }
     }
 
     pub fn pet_cat(&mut self) {
         self.points += 1;
         self.clicks += 1;
+        self.bounce = 1.0;
 
         for &skin in CatSkin::all() {
             if skin.required_clicks() > 0 && self.clicks == skin.required_clicks() {
@@ -63,6 +66,10 @@ impl CatGame {
             if self.unlock_timer == 0.0 {
                 self.unlock_popup = None;
             }
+        }
+
+        if self.bounce > 0.0 {
+            self.bounce = (self.bounce - dt * 5.0).max(0.0);
         }
     }
 
