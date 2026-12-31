@@ -27,7 +27,7 @@ impl Default for SaveData {
 }
 
 fn derived_key() -> Vec<u8> {
-    let build_secret = option_env!("SAVE_SECRET_KEY").unwrap_or("LOCAL_DEV_KEY");
+    let build_secret = option_env!("CAT_CLICKER_SECRET_KEY").unwrap_or("LOCAL_DEV_KEY");
     let user = std::env::var("USERNAME")
         .or_else(|_| std::env::var("USER"))
         .unwrap_or_default();
