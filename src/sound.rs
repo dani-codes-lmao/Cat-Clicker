@@ -22,10 +22,11 @@ impl SoundPlayer {
         }
     }
 
-    pub fn play_meow(&self) {
+    pub fn play_meow(&self, volume: f32) {
         if let Some(handle) = &self.handle {
             if let Ok(sink) = Sink::try_new(handle) {
                 if let Ok(source) = Decoder::new(Cursor::new(MEOW_BYTES)) {
+                    sink.set_volume(volume.clamp(0.0, 1.0));
                     sink.append(source);
                     sink.detach();
                 }
