@@ -14,17 +14,25 @@ pub fn draw_shop(ctx: &egui::Context, game: &mut CatGame) {
         return;
     }
 
-    let offset_y = (1.0 - open_t) * -30.0;
+    let offset_y = (1.0 - open_t) * 20.0;
 
     egui::Area::new(egui::Id::new("skins_shop_panel"))
-        .anchor(egui::Align2::RIGHT_TOP, egui::vec2(-20.0, 76.0 + offset_y))
+        .anchor(egui::Align2::CENTER_CENTER, egui::vec2(0.0, offset_y))
+        .order(egui::Order::Foreground)
         .show(ctx, |ui| {
             egui::Frame::window(ui.style())
                 .rounding(egui::Rounding::same(14.0))
                 .inner_margin(egui::Margin::same(18.0))
                 .show(ui, |ui| {
-                    ui.set_min_width(260.0);
-                    ui.heading("Cat Skins");
+                    ui.set_min_width(280.0);
+                    ui.horizontal(|ui| {
+                        ui.heading("Cat Skins");
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if ui.button("X").clicked() {
+                                game.toggle_shop();
+                            }
+                        });
+                    });
                     ui.label("Unlock skins by clicking the cat!");
                     ui.add_space(12.0);
 
