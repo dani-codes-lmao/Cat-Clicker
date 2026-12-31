@@ -3,6 +3,7 @@
 mod backgroundmusic;
 mod game;
 mod nowplaying;
+mod save;
 mod settings;
 mod shop;
 mod shopbutton;
@@ -12,6 +13,7 @@ mod ui;
 use backgroundmusic::BackgroundMusic;
 use eframe::egui;
 use game::CatGame;
+use save::SaveData;
 use sound::SoundPlayer;
 
 struct CatApp {
@@ -22,10 +24,14 @@ struct CatApp {
 
 impl Default for CatApp {
     fn default() -> Self {
+        let game = CatGame::new();
+        let music = BackgroundMusic::new();
+        music.set_volume(game.music_volume);
+
         Self {
-            game: CatGame::new(),
+            game,
             sound: SoundPlayer::new(),
-            music: BackgroundMusic::new(),
+            music,
         }
     }
 }
@@ -37,6 +43,11 @@ impl eframe::App for CatApp {
         }
 
         ui::draw_game(ctx, &mut self.game, &self.sound, &self.music);
+        self.game.save_if_needed();
+    }
+
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        SaveData::from_game(&self.game).save();
     }
 }
 
