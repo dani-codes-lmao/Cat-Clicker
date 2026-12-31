@@ -1,12 +1,13 @@
 use crate::game::CatGame;
+use crate::sound::SoundPlayer;
 use crate::{shop, shopbutton};
 use eframe::egui;
 
-pub fn draw_game(ctx: &egui::Context, game: &mut CatGame) {
+pub fn draw_game(ctx: &egui::Context, game: &mut CatGame, sound: &SoundPlayer) {
     let dt = ctx.input(|i| i.unstable_dt).min(0.1);
     game.tick(dt);
 
-    if game.unlock_timer > 0.0 {
+    if game.unlock_timer > 0.0 || game.bounce > 0.0 {
         ctx.request_repaint();
     }
 
@@ -59,13 +60,26 @@ pub fn draw_game(ctx: &egui::Context, game: &mut CatGame) {
                 );
                 ui.add_space(20.0);
 
-                let cat_image = shop::skin_image(game.current_skin)
-                    .max_size(egui::vec2(300.0, 300.0));
+                let base_size = 300.0;
+                let (slot_rect, response) =
+                    ui.allocate_exact_size(egui::vec2(base_size, base_size), egui::Sense::click());
 
-                let cat_button = egui::Button::image(cat_image).frame(false);
+                let press_shrink = if response.is_pointer_button_down_on() {
+                    0.92
+                } else {
+                    1.0
+                };
+                let bounce_wave = (game.bounce * std::f32::consts::PI).sin() * 0.14;
+                let scale = press_shrink + bounce_wave;
 
-                if ui.add(cat_button).clicked() {
+                let draw_rect =
+                    egui::Rect::from_center_size(slot_rect.center(), slot_rect.size() * scale);
+
+                shop::skin_image(game.current_skin).paint_at(ui, draw_rect);
+
+                if response.clicked() {
                     game.pet_cat();
+                    sound.play_meow();
                 }
 
                 ui.add_space(20.0);
